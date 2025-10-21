@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gestión Bodega - Inventario</title>
+    <link rel="stylesheet" href="./styles/styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Menú lateral">
+        <div class="sidebar__header">
+          <span class="brand">Gestión Bodega</span>
+        </div>
+        <nav class="sidebar__nav">
+          <a class="nav__item" href="./index.html">Formulario</a>
+          <a class="nav__item active" href="./inventario.html">Inventario</a>
+        </nav>
+        <div class="sidebar__footer">v1.0</div>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <button class="btn-icon" id="btnSidebar" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button>
+          <h1>Inventario</h1>
+        </header>
+
+        <main class="main">
+          <section id="inventario" class="card" aria-labelledby="title-inventario">
+            <h2 id="title-inventario">Proyectos</h2>
+
+            <div id="inventoryList" class="inventory">
+              <div class="inventory__toolbar">
+                <button class="btn" id="btnNewFolder" type="button">+ Crear carpeta</button>
+              </div>
+              <div id="folders" class="folders" aria-live="polite"></div>
+              <p id="foldersEmpty" class="muted">No hay carpetas.</p>
+            </div>
+
+            <section id="projectDetail" class="hidden" aria-labelledby="projectTitleWrap">
+              <div class="project__topbar">
+                <button id="btnBackToFolders" class="btn" type="button">← Volver</button>
+                <h3 id="projectTitleWrap">Proyecto: <span id="projectTitle"></span></h3>
+              </div>
+
+              <div class="project__notes">
+                <label for="projectNotes">Notas</label>
+                <input id="projectNotes" type="text" placeholder="Notas del proyecto" />
+              </div>
+
+              <div class="project__toolbar">
+                <input id="importXlsx" type="file" accept=".xlsx" hidden />
+                <button id="btnImportXlsx" type="button" class="btn">Importar lista</button>
+                <small class="muted">Lee columnas B (Código) y C (Producto) desde la fila 3.</small>
+              </div>
+
+              <div class="inv-items">
+                <div class="inv-items__header inv-items__grid" role="row">
+                  <div role="columnheader">Codigo</div>
+                  <div role="columnheader">Producto</div>
+                  <div role="columnheader">Existencias</div>
+                  <div role="columnheader" aria-hidden="true"></div>
+                </div>
+                <div id="invItemsRows" class="inv-items__rows" role="rowgroup"></div>
+                <div class="table-footer">
+                  <button id="btnAddInvItem" class="btn" type="button">+ Agregar fila</button>
+                </div>
+                <p class="items__hint">Enter agrega fila. Backspace elimina fila vacía.</p>
+              </div>
+            </section>
+          </section>
+
+          <div id="importPreviewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="importPreviewTitle">
+            <div class="modal__backdrop" data-close></div>
+            <div class="modal__dialog">
+              <header class="modal__header">
+                <h3 id="importPreviewTitle">Previsualizar importación</h3>
+                <button class="btn-icon modal__close" type="button" data-close aria-label="Cerrar">✕</button>
+              </header>
+              <div class="modal__body">
+                <div class="modal__tablewrap">
+                  <table class="modal__table">
+                    <thead>
+                      <tr>
+                        <th><input type="checkbox" id="chkAllRows" checked /></th>
+                        <th>Código</th>
+                        <th>Producto</th>
+                        <th>Existencias</th> </tr>
+                    </thead>
+                    <tbody id="importPreviewBody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <footer class="modal__footer">
+                <button class="btn btn-secondary" type="button" data-close>Cancelar</button>
+                <button id="btnConfirmImport" class="btn" type="button">Agregar seleccionados</button>
+              </footer>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="./scripts/main.js"></script>
+  </body>
+</html>

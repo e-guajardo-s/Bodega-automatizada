@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gestión Bodega</title>
+    <link rel="stylesheet" href="./styles/styles.css" />
+    <!-- Calendario -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+    <!-- jsPDF + AutoTable -->
+    <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Menú lateral">
+        <div class="sidebar__header">
+          <span class="brand">Formulario Automatizado</span>
+        </div>
+
+        <nav class="sidebar__nav">
+          <a class="nav__item active" href="./index.html">Formulario</a>
+          <a class="nav__item" href="./inventario.html">Inventario</a>
+        </nav>
+
+        <div class="sidebar__footer">v1.0</div>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <button class="btn-icon" id="btnSidebar" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button>
+          <h1>Panel principal</h1>
+        </header>
+
+        <main class="main">
+          <section id="formulario" class="card" aria-labelledby="title-formulario">
+            <h2 id="title-formulario">Solicitud de materiales</h2>
+
+            <form class="form-grid" id="solicitud-materiales" autocomplete="on">
+              <label for="nombreProyecto">Nombre Proyecto</label>
+              <input type="search" id="nombreProyecto" name="nombreProyecto" list="proyectosList" placeholder="Buscar proyecto..." autocomplete="off" required />
+              <datalist id="proyectosList"></datalist>
+
+              <label for="numeroProyecto">N° de proyecto</label>
+              <input type="text" id="numeroProyecto" name="numeroProyecto" required />
+
+              <label for="numeroSolicitud">N° de Solicitud</label>
+              <input type="text" id="numeroSolicitud" name="numeroSolicitud" required />
+
+              <label for="solicitadoPor">Solicitado por</label>
+              <input type="text" id="solicitadoPor" name="solicitadoPor" required />
+
+              <label for="fechaSolicitud">Fecha de Solicitud</label>
+              <input type="text" class="date" id="fechaSolicitud" name="fechaSolicitud" placeholder="DD/MM/YYYY" inputmode="numeric" pattern="\d{2}/\d{2}/\d{4}" required />
+
+              <label for="fechaEstimadaUso">Fecha estimada para el uso de materiales</label>
+              <input type="text" class="date" id="fechaEstimadaUso" name="fechaEstimadaUso" placeholder="DD/MM/YYYY" inputmode="numeric" pattern="\d{2}/\d{2}/\d{4}" required />
+            </form>
+          </section>
+
+          <!-- Artículos -->
+          <section id="articulos" class="card" aria-labelledby="title-articulos">
+            <h2 id="title-articulos">Artículos</h2>
+
+            <div class="items">
+              <div class="items__header items__grid" role="row">
+                <div role="columnheader">Codigo</div>
+                <div role="columnheader">Descripción</div>
+                <div role="columnheader">Cantidad</div>
+                <div role="columnheader" aria-hidden="true"></div>
+              </div>
+              <div class="items__rows" id="itemsRows" role="rowgroup"></div>
+              <div class="table-footer">
+                <button id="btnAddArticulo" class="btn" type="button">+ Agregar fila</button>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button id="btnDownloadSolicitud" class="btn" type="button">Descargar PDF</button>
+            </div>
+            <p class="items__hint">Enter agrega fila. Backspace elimina fila vacía.</p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="./scripts/main.js"></script>
+  </body>
+</html>
